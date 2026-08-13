@@ -1,7 +1,7 @@
 // tests/comment.ts/try.spec.ts
 import { test, expect } from "@playwright/test";
-import { egarURLS } from "./urls";
-import { SELECTORS } from "./allloctrers.spec";
+import { egarURLS } from "../commen.ts/urls";
+import { SELECTORS } from "../commen.ts/00-global.spec";
 test.describe("login page test cases", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(egarURLS.login);
@@ -15,6 +15,15 @@ test.describe("login page test cases", () => {
     await expect(page.locator(SELECTORS.menu.homeLink)).toBeVisible();
     await page.locator(SELECTORS.menu.homeLink).click();
     await expect(page).toHaveURL(egarURLS.base);
+  });
+  test("header quick links are visible", async ({ page }) => {
+    await expect(
+      page.locator(SELECTORS.menu.categoriesLink).first(),
+    ).toBeVisible();
+    await expect(
+      page.locator(SELECTORS.menu.aboutMrkoonLink).first(),
+    ).toBeVisible();
+    await expect(page.locator(SELECTORS.menu.helpLink).first()).toBeVisible();
   });
   test("test the market page button", async ({ page }) => {
     await expect(page.locator(SELECTORS.menu.marketLink)).toBeVisible();
@@ -107,24 +116,48 @@ test.describe("login page test cases", () => {
     ]);
     await expect(newPage).toHaveURL(egarURLS.instagram);
   });
-  test("linkedin footer link navigates", async ({ page, context }) => {
-    const [newPage] = await Promise.all([
-      context.waitForEvent("page"),
-      page.locator(SELECTORS.footer.linkedInIcon).first().click(),
-    ]);
-    await expect(newPage).toHaveURL(egarURLS.linkedIn);
+  test("footer blog link is visible and navigates", async ({ page }) => {
+    await expect(page.getByText("المدونة").first()).toBeVisible();
+    await page.getByText("المدونة").first().click();
+    await expect(page).toHaveURL(egarURLS.blog);
   });
 
-  test("create account text is visible and navigates to signup", async ({
+  test("footer usage policy link is visible and navigates", async ({
     page,
   }) => {
-    await expect(page.getByText("ليس لدي حساب بالمنصة").first()).toBeVisible();
+    await expect(page.getByText("سياسة الاستخدام").first()).toBeVisible();
+    await page.getByText("سياسة الاستخدام").first().click();
+    await expect(page).toHaveURL(egarURLS.usagePolicy);
+  });
+
+  test("footer terms and conditions link is visible and navigates", async ({
+    page,
+  }) => {
+    await expect(page.getByText("الشروط والأحكام").first()).toBeVisible();
+    await page.getByText("الشروط والأحكام").first().click();
+    await expect(page).toHaveURL(egarURLS.termsAndConditions);
+  });
+  test("footer about us link is visible and navigates", async ({ page }) => {
+    const footer = page.locator(".bg-primary-foreground");
+    const aboutLink = footer.getByText("اعرف عننا");
+    await expect(aboutLink).toBeVisible();
+    await aboutLink.click();
+    await expect(page).toHaveURL(egarURLS.aboutus);
+  });
+
+  test("footer faq link is visible and navigates", async ({ page }) => {
+    const footer = page.locator(".bg-primary-foreground");
+    const faqLink = footer.getByText("الأسئلة الشائعة");
+    await expect(faqLink).toBeVisible();
+    await faqLink.click();
+    await expect(page).toHaveURL(egarURLS.commenask);
+  });
+
+  test("footer contact link is visible and navigates", async ({ page }) => {
     await expect(
-      page.getByText("إنشاء حساب جديد", { exact: true }).first(),
+      page.getByText(SELECTORS.footer.contactfooter).nth(1),
     ).toBeVisible();
-
-    await page.getByText("إنشاء حساب جديد", { exact: true }).first().click();
-
-    await expect(page).toHaveURL(egarURLS.signup);
+    await page.getByText(SELECTORS.footer.contactfooter).nth(1).click();
+    await expect(page).toHaveURL(egarURLS.contact);
   });
 });

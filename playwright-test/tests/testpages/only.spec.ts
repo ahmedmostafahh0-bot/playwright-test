@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { egarURLS } from "./urls";
-import { dataTest } from "./allloctrers.spec";
+import { egarURLS } from "../commen.ts/urls";
+import { dataTest } from "../commen.ts/00-global.spec";
 
 test.describe("footer page test cases", () => {
   test.beforeEach(async ({ page }) => {
@@ -25,7 +25,7 @@ test.describe("footer page test cases", () => {
     await expect(page).toHaveURL(egarURLS.base);
   });
 
-  test("invalid phone number shows an error message", async ({ page }) => {
+  test(" phone number is dont havve an account", async ({ page }) => {
     const phoneInput = page.locator(dataTest.loginPage.phoneInput);
     await expect(phoneInput).toBeVisible();
     await phoneInput.fill(dataTest.loginPage.phoneNumberNot);
@@ -35,7 +35,7 @@ test.describe("footer page test cases", () => {
     ).toBeVisible();
   });
 
-  test("wrong egyptian phone number is rejected", async ({ page }) => {
+  test("wrong egyptian phone number ", async ({ page }) => {
     await expect(page.getByText("رقم الهاتف", { exact: true })).toBeVisible();
 
     const phoneInput = page.getByPlaceholder("XXX XXX XXX XX");

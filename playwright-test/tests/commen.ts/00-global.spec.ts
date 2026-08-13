@@ -34,6 +34,13 @@ export const SELECTORS = {
     homeLink: 'a[href="/egypt-ar"]',
     marketLink: 'a[href="/egypt-ar/products"]',
     contactLink: 'a[href="/egypt-ar/contact-us"]',
+    // additional header quick links
+    categoriesLink:
+      'a.text-xl.font-bold.text-white.cursor-pointer[href="/products"]:has-text("فئات المنتجات")',
+    aboutMrkoonLink:
+      'a.text-xl.font-bold.text-white.cursor-pointer:has-text("معلومات عن مركون")',
+    helpLink:
+      'a.text-xl.font-bold.text-white.cursor-pointer:has-text("المساعدة")',
 
     // ===== "عن مركون" – القائمة المنسدلة =====
     // trigger (اللي بتضغط عليه عشان تفتح القائمة)
@@ -56,6 +63,9 @@ export const SELECTORS = {
       // "كن شريكاً" – أول عنصر في الصفحة
       partner: 'div:has-text("كن شريكاً"):first',
     },
+    // specific header button (hidden on mobile)
+    menuloinButton:
+      "body > div.flex.flex-col.min-h-screen > div.relative > div > div > div.flex.items-center.gap-2.md\\:gap-4 > div.hidden.md\\:block > button",
   },
 
   // ==========================================
@@ -63,11 +73,12 @@ export const SELECTORS = {
   // ==========================================
   footer: {
     // الروابط اللي في الفوتر (نفس الروابط لكن في مكان مختلف)
-    aboutUs: 'footer div:has-text("اعرف عننا")',
-    faq: 'footer div:has-text("الأسئلة الشائعة")',
+    container: ".bg-primary-foreground",
+    aboutUsfooter: "اعرف عننا",
+    faqfooter: "الأسئلة الشائعة",
+    contactfooter: "تواصل معنا",
     partner: 'footer div:has-text("كن شريكاً")',
-    contactLink: 'a[href="/egypt-ar/contact-us"]',
-
+    // additional footer linkss
     // footer brand/copyright/social fixture selectors
     footerLogo: 'img[alt="footer-logo"]',
     facebookIcon:
