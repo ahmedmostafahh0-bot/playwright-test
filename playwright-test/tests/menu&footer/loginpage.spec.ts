@@ -1,7 +1,7 @@
 // tests/comment.ts/try.spec.ts
 import { test, expect } from "@playwright/test";
 import { egarURLS } from "../commen.ts/urls";
-import { SELECTORS } from "../commen.ts/00-global.spec";
+import { SELECTORS } from "../commen.ts/00-global";
 test.describe("login page test cases", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(egarURLS.login);
