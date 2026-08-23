@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { egarURLS } from "../commen.ts/urls";
-import { dataTest } from "../commen.ts/00-global.spec";
+import { egarURLS } from "../commen.ts/urls.ts";
+import { dataTest, SELECTORS } from "../commen.ts/00-global.ts";
 
 test.describe("footer page test cases", () => {
   test.beforeEach(async ({ page }) => {
@@ -9,6 +9,7 @@ test.describe("footer page test cases", () => {
   test("phone number label is visible and phone input accepts value", async ({
     page,
   }) => {
+    // await page.pause();
     await expect(page.getByText("رقم الهاتف", { exact: true })).toBeVisible();
     const phoneInput = page.locator(dataTest.loginPage.phoneInput);
     await expect(phoneInput).toBeVisible();
@@ -58,5 +59,15 @@ test.describe("footer page test cases", () => {
     await page.getByText("إنشاء حساب جديد", { exact: true }).first().click();
 
     await expect(page).toHaveURL(egarURLS.signup);
+  });
+
+  test("menu login button navigates to login page", async ({ page }) => {
+    await page.goto(egarURLS.login);
+    await page.pause();
+    const menuLoginButton = page.locator(SELECTORS.menu.menuloinButton);
+    await expect(menuLoginButton).toBeVisible();
+    await menuLoginButton.click();
+
+    await expect(page).toHaveURL(egarURLS.login);
   });
 });

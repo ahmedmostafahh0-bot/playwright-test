@@ -35,8 +35,7 @@ export const egenURLS = {
   bepartner: "https://stg.markoontest.online/egypt-en/partnership",
   signup: "https://stg.markoontest.online/egypt-en/signup",
   facebook: "https://www.facebook.com/Mrkoonapp?mibextid=ZbWKwL",
-  instagram:
-    "https://www.instagram.com/mrkoonapp?igsh=MXNsNWJlbzBqY3N0ZQ%3D%3D",
+  instagram: "https://www.instagram.com/mrkoonapp?igsh=MXNsNWJlbzBqY3N0ZQ==",
   linkedIn: "https://www.linkedin.com/company/mrkoon2030/",
   blog: "https://stg.markoontest.online/egypt-en/blogs",
   usagePolicy: "https://stg.markoontest.online/egypt-en/usage-policy",
